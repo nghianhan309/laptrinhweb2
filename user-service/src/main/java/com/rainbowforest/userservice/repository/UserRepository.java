@@ -8,4 +8,7 @@ import com.rainbowforest.userservice.entity.User;
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
     User findByUserName(String userName);
+    
+    @org.springframework.data.jpa.repository.Query("SELECT u FROM User u WHERE u.userDetails.email = ?1")
+    User findByEmail(String email);
 }

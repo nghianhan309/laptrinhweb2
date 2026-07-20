@@ -58,4 +58,27 @@ public class AdminProductController {
     	}
     	return new ResponseEntity<Void>(headerGenerator.getHeadersForError(), HttpStatus.NOT_FOUND);      
     }
+    
+    @PutMapping(value = "/products/{id}")
+    private ResponseEntity<Product> updateProduct(@PathVariable("id") Long id, @RequestBody Product product, HttpServletRequest request){
+    	Product existingProduct = productService.getProductById(id);
+    	if(existingProduct != null) {
+    		try {
+    			product.setId(id);
+    			productService.addProduct(product);
+    	        return new ResponseEntity<Product>(
+    	        		product,
+    	        		headerGenerator.getHeadersForSuccessGetMethod(),
+    	        		HttpStatus.OK);
+    		}catch (Exception e) {
+				e.printStackTrace();
+				return new ResponseEntity<Product>(
+						headerGenerator.getHeadersForError(),
+						HttpStatus.INTERNAL_SERVER_ERROR);
+			}
+    	}
+    	return new ResponseEntity<Product>(
+    			headerGenerator.getHeadersForError(),
+    			HttpStatus.NOT_FOUND);       
+    }
 }

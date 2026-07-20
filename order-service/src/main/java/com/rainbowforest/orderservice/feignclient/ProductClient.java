@@ -12,4 +12,7 @@ public interface ProductClient {
     @GetMapping(value = "/products/{id}")
     public Product getProductById(@PathVariable(value = "id") Long productId);
 
+    @org.springframework.web.bind.annotation.PutMapping(value = "/products/{id}")
+    public Product updateProduct(@PathVariable(value = "id") Long productId, @org.springframework.web.bind.annotation.RequestBody Product product);
+
 }

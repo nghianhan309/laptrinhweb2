@@ -19,9 +19,9 @@ public class CartController {
     private HeaderGenerator headerGenerator;
 
     @GetMapping (value = "/cart")
-    public ResponseEntity<List<Object>> getCart(@RequestHeader(value = "Cookie") String cartId){
+    public ResponseEntity<List<Object>> getCart(@RequestHeader(value = "cartId") String cartId){
         List<Object> cart = cartService.getCart(cartId);
-        if(!cart.isEmpty()) {
+        if(cart != null) {
         	return new ResponseEntity<List<Object>>(
         			cart,
         			headerGenerator.getHeadersForSuccessGetMethod(),
@@ -36,7 +36,7 @@ public class CartController {
     public ResponseEntity<List<Object>> addItemToCart(
             @RequestParam("productId") Long productId,
             @RequestParam("quantity") Integer quantity,
-            @RequestHeader(value = "Cookie") String cartId,
+            @RequestHeader(value = "cartId") String cartId,
             HttpServletRequest request) {
         List<Object> cart = cartService.getCart(cartId);
         if(cart != null) {
@@ -62,7 +62,7 @@ public class CartController {
     @DeleteMapping(value = "/cart", params = "productId")
     public ResponseEntity<Void> removeItemFromCart(
             @RequestParam("productId") Long productId,
-            @RequestHeader(value = "Cookie") String cartId){
+            @RequestHeader(value = "cartId") String cartId){
     	List<Object> cart = cartService.getCart(cartId);
     	if(cart != null) {
     		cartService.deleteItemFromCart(cartId, productId);

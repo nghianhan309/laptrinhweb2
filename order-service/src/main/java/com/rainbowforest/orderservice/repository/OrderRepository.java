@@ -7,4 +7,5 @@ import com.rainbowforest.orderservice.domain.Order;
 
 @Repository
 public interface OrderRepository extends JpaRepository<Order, Long> {
+    java.util.List<Order> findByUserId(Long userId);
 }

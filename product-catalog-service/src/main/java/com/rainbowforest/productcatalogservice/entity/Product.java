@@ -22,7 +22,7 @@ public class Product {
     @NotNull
     private BigDecimal price;
 
-    @Column (name = "discription")
+    @Column (name = "discription", columnDefinition="TEXT")
     private String discription;
 
     @Column (name = "category")
@@ -84,4 +84,15 @@ public class Product {
 	public void setAvailability(int availability) {
 		this.availability = availability;
 	} 
+	
+	@Column (name = "image_url", columnDefinition="LONGTEXT")
+	private String imageUrl;
+
+	public String getImageUrl() {
+		return imageUrl;
+	}
+
+	public void setImageUrl(String imageUrl) {
+		this.imageUrl = imageUrl;
+	}
 }

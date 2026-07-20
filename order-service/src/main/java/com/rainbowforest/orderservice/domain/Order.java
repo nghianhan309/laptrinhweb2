@@ -4,6 +4,7 @@ import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 @Entity
@@ -25,11 +26,17 @@ public class Order {
     @Column (name = "total")
     private BigDecimal total;
 
+    @Column(name = "ordered_time")
+    private LocalTime orderedTime;
+
+    @Column(name = "payment_method")
+    private String paymentMethod;
+
     @ManyToMany (cascade = CascadeType.ALL)
     @JoinTable (name = "cart" , joinColumns = @JoinColumn(name = "order_id"), inverseJoinColumns = @JoinColumn (name = "item_id"))
     private List<Item> items;
 
-    @ManyToOne (cascade = CascadeType.ALL)
+    @ManyToOne (cascade = CascadeType.MERGE)
     @JoinColumn (name = "user_id")
     private User user;
     
@@ -83,5 +90,21 @@ public class Order {
 
 	public void setUser(User user) {
 		this.user = user;
+	}
+
+	public LocalTime getOrderedTime() {
+		return orderedTime;
+	}
+
+	public void setOrderedTime(LocalTime orderedTime) {
+		this.orderedTime = orderedTime;
+	}
+
+	public String getPaymentMethod() {
+		return paymentMethod;
+	}
+
+	public void setPaymentMethod(String paymentMethod) {
+		this.paymentMethod = paymentMethod;
 	}
 }

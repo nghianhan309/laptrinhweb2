@@ -21,6 +21,10 @@ public class User {
     @JsonIgnore
     private List<Order> orders;
 
+    @Transient
+    @com.fasterxml.jackson.annotation.JsonProperty("userDetails")
+    private UserDetails userDetails;
+
     public Long getId() {
         return id;
     }
@@ -43,5 +47,13 @@ public class User {
 
     public void setOrders(List<Order> orders) {
         this.orders = orders;
+    }
+
+    public UserDetails getUserDetails() {
+        return userDetails;
+    }
+
+    public void setUserDetails(UserDetails userDetails) {
+        this.userDetails = userDetails;
     }
 }

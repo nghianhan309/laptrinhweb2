@@ -12,11 +12,15 @@ public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @JsonIgnore
     private Long productId;
 
     @Transient
     private Long id;
+
+    @PostLoad
+    private void postLoad() {
+        this.id = this.productId;
+    }
 
     @Column (name = "product_name")
     @NotNull
@@ -24,6 +28,9 @@ public class Product {
     @Column (name = "price")
     @NotNull
     private BigDecimal price;
+
+    @Column (name = "image_url")
+    private String imageUrl;
 
     @OneToMany (mappedBy = "product", cascade = CascadeType.ALL)
     @JsonIgnore
@@ -53,11 +60,30 @@ public class Product {
         this.price = price;
     }
 
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
     public List<Item> getItems() {
         return items;
     }
 
     public void setItems(List<Item> items) {
         this.items = items;
+    }
+
+    @Transient
+    private int availability;
+
+    public int getAvailability() {
+        return availability;
+    }
+
+    public void setAvailability(int availability) {
+        this.availability = availability;
     }
 }
